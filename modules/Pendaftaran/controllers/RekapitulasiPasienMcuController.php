@@ -161,7 +161,7 @@ class RekapitulasiPasienMcuController extends BaseController
 
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-        
+
         $sheet->setCellValue('A1', 'Rumah Sakit Priscilla Medical Center');
         $sheet->setCellValue('A2', 'Laporan Rekapitulasi Jumlah Pasien per Paket MCU');
         $sheet->setCellValue('A3', 'Periode: ' . date('d/m/Y', strtotime($q['dateFrom'])) . ' s/d ' . date('d/m/Y', strtotime($q['dateTo'])));
@@ -190,11 +190,11 @@ class RekapitulasiPasienMcuController extends BaseController
             $sheet->setCellValue('A' . $rowIdx, $i);
             $sheet->setCellValue('B' . $rowIdx, $r['tipepaket_id']);
             $sheet->setCellValue('C' . $rowIdx, $r['nama_paket_mcu']);
-            $sheet->setCellValue('D' . $rowIdx, (float)$r['tarif_per_paket']);
+            $sheet->setCellValue('D' . $rowIdx, (float) $r['tarif_per_paket']);
             $sheet->getStyle('D' . $rowIdx)->getNumberFormat()->setFormatCode('#,##0');
-            $sheet->setCellValue('E' . $rowIdx, (int)$r['jumlah_pasien']);
+            $sheet->setCellValue('E' . $rowIdx, (int) $r['jumlah_pasien']);
 
-            $totalPasien += (int)$r['jumlah_pasien'];
+            $totalPasien += (int) $r['jumlah_pasien'];
             $rowIdx++;
             $i++;
         }
@@ -210,7 +210,7 @@ class RekapitulasiPasienMcuController extends BaseController
 
         $lastRow = max(5, $rowIdx);
         $sheet->getStyle('A5:E' . $lastRow)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
-        
+
         foreach (range('A', 'E') as $columnID) {
             $sheet->getColumnDimension($columnID)->setAutoSize(true);
         }

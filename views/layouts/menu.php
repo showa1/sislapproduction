@@ -97,6 +97,11 @@ $this->registerCssFile('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font
                 z-index: 1050;
             }
 
+            /* Pastikan dropdown datepicker selalu di atas navbar agar tidak terpotong */
+            .datepicker.datepicker-dropdown {
+                z-index: 1055 !important;
+            }
+
             .sidebar-offcanvas {
                 z-index: 1040;
             }
