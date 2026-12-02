@@ -15,6 +15,7 @@ class Module extends BaseModule
         ['label' => 'Laporan LOS', 'url' => '/rawatinap/los/index', 'icon' => 'bi bi-clock-history'],
         ['label' => 'Informasi Hari Rawat', 'url' => '/rawatinap/informasi-hari-rawat/index', 'icon' => 'bi bi-info-square'],
         ['label' => 'Durante Operasi', 'url' => '/rawatinap/durante-operasi/index', 'icon' => 'bi bi-scissors'],
+        ['label' => 'Px Kelas Pelayanan', 'url' => '/rawatinap/px-kelas-pelayanan/index', 'icon' => 'bi bi-layers'],
     ];
     
     public function init()
